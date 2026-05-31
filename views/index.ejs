@@ -1,0 +1,45 @@
+
+<div class="px-4 py-5 my-5 text-center">
+  <i class="bi bi-tag-fill display-1 text-primary"></i>
+  <h1 class="display-5 fw-bold">RFID Sticker Registration</h1>
+  <p class="lead mb-4">Paperless application for motorcycle gate access RFID stickers.<br>Upload your documents, track your application, and get your sticker — all online.</p>
+  <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+    <% if (currentUser) { %>
+      <a href="/applications/new" class="btn btn-primary btn-lg px-4 gap-3">Apply Now</a>
+      <a href="/applications/mine" class="btn btn-outline-secondary btn-lg px-4">My Applications</a>
+    <% } else { %>
+      <a href="/auth/register" class="btn btn-primary btn-lg px-4 gap-3">Get Started</a>
+      <a href="/auth/login" class="btn btn-outline-secondary btn-lg px-4">Login</a>
+    <% } %>
+  </div>
+</div>
+
+<div class="row g-4 py-4">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <i class="bi bi-upload display-6 text-primary"></i>
+        <h5 class="card-title mt-2">1. Submit Documents</h5>
+        <p class="card-text">Upload your Driver's License and OR/CR online. No paper forms needed.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <i class="bi bi-check-circle display-6 text-success"></i>
+        <h5 class="card-title mt-2">2. Get Assessed</h5>
+        <p class="card-text">Our assessor reviews your documents digitally. Track your status anytime.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <i class="bi bi-credit-card display-6 text-warning"></i>
+        <h5 class="card-title mt-2">3. Pay & Get Sticker</h5>
+        <p class="card-text">Pay online or at the cashier. Your RFID sticker will be assigned to you.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h3 class="text-center mb-4">Track Your Application</h3>
+        <form method="POST" action="/applications/track">
+          <div class="mb-3">
+            <label class="form-label">Reference Number</label>
+            <input type="text" name="referenceNo" class="form-control form-control-lg text-center" placeholder="e.g. RFID-XXXXXXXX" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Track</button>
+        </form>
+      </div>
+    </div>
+
+    <% if (typeof application !== 'undefined' && application) { %>
+      <div class="card shadow mt-4">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5><%= application.reference_no %></h5>
+            <span class="badge bg-<%= application.status === 'completed' ? 'success' : application.status === 'approved' || application.status === 'payment_pending' ? 'warning' : application.status === 'rejected' ? 'danger' : 'primary' %> fs-6">
+              <%= application.status.replace('_', ' ') %>
+            </span>
+          </div>
+          <p class="mt-2 mb-0"><strong>Applicant:</strong> <%= application.applicant_name %></p>
+          <p class="mb-0"><strong>Email:</strong> <%= application.email %></p>
+          <p class="mb-0"><strong>Submitted:</strong> <%= new Date(application.created_at).toLocaleDateString() %></p>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</div>

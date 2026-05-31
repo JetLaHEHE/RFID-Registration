@@ -1,0 +1,30 @@
+
+<h3>Payment Verification</h3>
+
+<% if (payments.length === 0) { %>
+  <div class="alert alert-info">No pending payments to verify.</div>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead class="table-light">
+        <tr><th>Payment Ref</th><th>App Ref</th><th>Applicant</th><th>Amount</th><th>Method</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% payments.forEach(p => { %>
+          <tr>
+            <td><%= p.reference_no %></td>
+            <td><%= p.app_ref %></td>
+            <td><%= p.applicant_name %></td>
+            <td>&#8369;<%= parseFloat(p.amount).toFixed(2) %></td>
+            <td><%= p.method === 'otc' ? 'Over-the-Counter' : 'Online' %></td>
+            <td>
+              <form method="POST" action="/admin/payments/<%= p.id %>/verify">
+                <button type="submit" class="btn btn-success btn-sm">Verify & Assign RFID</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

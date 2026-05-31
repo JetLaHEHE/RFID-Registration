@@ -1,0 +1,68 @@
+
+<h3>Dashboard</h3>
+
+<div class="row g-3 mb-4">
+  <% const statusColors = { submitted: 'primary', under_review: 'info', approved: 'success', rejected: 'danger', payment_pending: 'warning', completed: 'secondary' }; %>
+  <% const statusLabels = { submitted: 'Submitted', under_review: 'Under Review', approved: 'Approved', rejected: 'Rejected', payment_pending: 'Payment Pending', completed: 'Completed' }; %>
+  <% Object.entries(statusLabels).forEach(([key, label]) => { %>
+    <% const count = statusCounts.find(s => s.status === key); %>
+    <div class="col-md-4 col-lg-2">
+      <div class="card text-center border-<%= statusColors[key] %>">
+        <div class="card-body">
+          <h2 class="mb-0"><%= count ? count.count : 0 %></h2>
+          <small class="text-muted"><%= label %></small>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header"><h5 class="mb-0">RFID Inventory</h5></div>
+      <div class="card-body">
+        <div class="row text-center">
+          <% ['available', 'assigned', 'active', 'deactivated'].forEach(status => { %>
+            <% const count = rfidCounts.find(s => s.status === status); %>
+            <div class="col-3">
+              <h3 class="mb-0"><%= count ? count.count : 0 %></h3>
+              <small class="text-muted"><%= status %></small>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header"><h5 class="mb-0">Quick Links</h5></div>
+      <div class="card-body">
+        <a href="/admin/applications" class="btn btn-outline-primary me-2">All Applications</a>
+        <a href="/admin/rfid" class="btn btn-outline-success me-2">RFID Inventory</a>
+        <a href="/admin/payments" class="btn btn-outline-warning">Payments</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h5>Recent Applications</h5>
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead class="table-light">
+      <tr><th>Ref No</th><th>Applicant</th><th>Status</th><th>Date</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% recentApps.forEach(app => { %>
+        <tr>
+          <td><%= app.reference_no %></td>
+          <td><%= app.applicant_name %></td>
+          <td><span class="badge bg-<%= statusColors[app.status] || 'primary' %>"><%= statusLabels[app.status] || app.status %></span></td>
+          <td><%= new Date(app.created_at).toLocaleDateString() %></td>
+          <td><a href="/admin/applications/<%= app.id %>" class="btn btn-sm btn-outline-primary">View</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

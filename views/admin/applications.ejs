@@ -1,0 +1,29 @@
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Applications</h3>
+  <div class="btn-group">
+    <a href="/admin/applications" class="btn btn-sm <%= !currentStatus ? 'btn-primary' : 'btn-outline-primary' %>">All</a>
+    <% ['submitted', 'under_review', 'approved', 'rejected', 'payment_pending', 'completed'].forEach(s => { %>
+      <a href="/admin/applications?status=<%= s %>" class="btn btn-sm <%= currentStatus === s ? 'btn-primary' : 'btn-outline-primary' %>"><%= s.replace('_', ' ') %></a>
+    <% }) %>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead class="table-light">
+      <tr><th>Ref No</th><th>Applicant</th><th>Status</th><th>Date</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% applications.forEach(app => { %>
+        <tr>
+          <td><%= app.reference_no %></td>
+          <td><%= app.applicant_name %></td>
+          <td><span class="badge bg-<%= app.status === 'completed' ? 'success' : app.status === 'approved' || app.status === 'payment_pending' ? 'warning' : app.status === 'rejected' ? 'danger' : 'primary' %>"><%= app.status.replace('_', ' ') %></span></td>
+          <td><%= new Date(app.created_at).toLocaleDateString() %></td>
+          <td><a href="/admin/applications/<%= app.id %>" class="btn btn-sm btn-outline-primary">View</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

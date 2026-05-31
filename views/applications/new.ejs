@@ -1,0 +1,54 @@
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h3 class="card-title mb-4">New Application</h3>
+        <form method="POST" action="/applications" enctype="multipart/form-data">
+          <h5 class="text-primary">Vehicle Information</h5>
+          <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Plate Number</label>
+              <input type="text" name="plateNo" class="form-control" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Make</label>
+              <input type="text" name="make" class="form-control" placeholder="e.g. Honda, Yamaha" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Model</label>
+              <input type="text" name="model" class="form-control" placeholder="e.g. Click 125i" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Year</label>
+              <input type="number" name="year" class="form-control" min="2000" max="2030" required>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Color</label>
+              <input type="text" name="color" class="form-control">
+            </div>
+          </div>
+
+          <hr>
+          <h5 class="text-primary">Required Documents</h5>
+          <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Driver's License</label>
+              <input type="file" name="dl" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+              <div class="form-text">JPG, PNG, or PDF. Max 5MB.</div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">OR / CR</label>
+              <input type="file" name="orcr" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+              <div class="form-text">JPG, PNG, or PDF. Max 5MB.</div>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

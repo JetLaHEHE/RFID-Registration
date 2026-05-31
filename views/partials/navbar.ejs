@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i class="bi bi-tag"></i> RFID Registration
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/applications/track">Track</a></li>
+        <% if (currentUser) { %>
+          <li class="nav-item"><a class="nav-link" href="/applications/new">Apply</a></li>
+          <li class="nav-item"><a class="nav-link" href="/applications/mine">My Apps</a></li>
+          <% if (currentUser.role === 'admin' || currentUser.role === 'assessor' || currentUser.role === 'cashier') { %>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="/admin/dashboard">Dashboard</a></li>
+                <li><a class="dropdown-item" href="/admin/applications">Applications</a></li>
+                <% if (currentUser.role === 'admin') { %>
+                  <li><a class="dropdown-item" href="/admin/rfid">RFID Inventory</a></li>
+                <% } %>
+                <% if (currentUser.role === 'admin' || currentUser.role === 'cashier') { %>
+                  <li><a class="dropdown-item" href="/admin/payments">Payments</a></li>
+                <% } %>
+              </ul>
+            </li>
+          <% } %>
+        <% } %>
+      </ul>
+      <ul class="navbar-nav">
+        <% if (currentUser) { %>
+          <li class="nav-item"><span class="nav-link text-light"><i class="bi bi-person-circle"></i> <%= currentUser.name %></span></li>
+          <li class="nav-item"><a class="nav-link" href="/auth/logout">Logout</a></li>
+        <% } else { %>
+          <li class="nav-item"><a class="nav-link" href="/auth/login">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="/auth/register">Register</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

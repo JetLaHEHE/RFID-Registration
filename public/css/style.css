@@ -1,0 +1,26 @@
+body {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+}
+
+.card {
+  border-radius: 0.5rem;
+}
+
+.badge {
+  text-transform: capitalize;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: auto;
+}

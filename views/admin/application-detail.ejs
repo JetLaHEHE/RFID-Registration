@@ -1,0 +1,92 @@
+
+<a href="/admin/applications" class="btn btn-outline-secondary mb-3">&larr; Back</a>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card shadow mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h3>Application #<%= application.reference_no %></h3>
+          <span class="badge bg-<%= application.status === 'completed' ? 'success' : application.status === 'approved' || application.status === 'payment_pending' ? 'warning' : application.status === 'rejected' ? 'danger' : 'primary' %> fs-6">
+            <%= application.status.replace('_', ' ') %>
+          </span>
+        </div>
+
+        <p><strong>Applicant:</strong> <%= application.applicant_name %></p>
+        <p><strong>Email:</strong> <%= application.email %></p>
+        <p><strong>Phone:</strong> <%= application.phone || 'N/A' %></p>
+        <p><strong>Submitted:</strong> <%= new Date(application.created_at).toLocaleDateString() %></p>
+
+        <hr>
+        <h5>Vehicle</h5>
+        <p><strong>Plate:</strong> <%= application.plate_no %></p>
+        <p><strong>Make/Model:</strong> <%= application.make %> <%= application.model %></p>
+        <p><strong>Year:</strong> <%= application.year %></p>
+        <p><strong>Color:</strong> <%= application.color || 'N/A' %></p>
+
+        <hr>
+        <h5>Documents</h5>
+        <div class="row">
+          <% documents.forEach(doc => { %>
+            <div class="col-md-6 mb-3">
+              <div class="card">
+                <div class="card-body text-center">
+                  <i class="bi bi-file-earmark-text display-6"></i>
+                  <p class="mt-2"><strong><%= doc.type === 'dl' ? "Driver's License" : 'OR/CR' %></strong></p>
+                  <a href="/uploads/<%= doc.file_path %>" target="_blank" class="btn btn-sm btn-outline-primary">View Document</a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <% if (application.status === 'submitted' || application.status === 'under_review') { %>
+      <div class="card shadow mb-4">
+        <div class="card-body">
+          <h5>Review</h5>
+          <form method="POST" action="/admin/applications/<%= application.id %>/approve">
+            <div class="mb-3">
+              <label class="form-label">Notes (optional)</label>
+              <textarea name="notes" class="form-control" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success w-100 mb-2">Approve</button>
+          </form>
+          <form method="POST" action="/admin/applications/<%= application.id %>/reject">
+            <div class="mb-3">
+              <label class="form-label">Reason for rejection</label>
+              <textarea name="notes" class="form-control" rows="2" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger w-100">Reject</button>
+          </form>
+        </div>
+      </div>
+    <% } %>
+
+    <% if (application.assessor_notes) { %>
+      <div class="card shadow mb-4">
+        <div class="card-body">
+          <h5>Assessor Notes</h5>
+          <p class="text-muted"><%= application.assessor_notes %></p>
+        </div>
+      </div>
+    <% } %>
+
+    <% if (payments.length) { %>
+      <div class="card shadow">
+        <div class="card-body">
+          <h5>Payments</h5>
+          <% payments.forEach(p => { %>
+            <p><strong>Ref:</strong> <%= p.reference_no %><br>
+            <strong>Amount:</strong> &#8369;<%= parseFloat(p.amount).toFixed(2) %><br>
+            <strong>Method:</strong> <%= p.method === 'otc' ? 'Over-the-Counter' : 'Online' %><br>
+            <strong>Status:</strong> <%= p.status %></p>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</div>
